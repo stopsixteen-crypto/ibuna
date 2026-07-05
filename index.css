@@ -1,0 +1,328 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* sage + cream + black palette */
+  --sage-50: #f3f6ee;
+  --sage-100: #e6ecdd;
+  --sage-200: #cfd9bd;
+  --sage-300: #b6c79a;
+  --sage-400: #97ad77;
+  --sage-500: #7a925b;
+  --sage-600: #5f7546;
+  --sage-700: #4a5c38;
+  --cream: #f8f6ef;
+  --ink: #161613;
+  --paper: #fbfaf3;
+}
+
+html, body, #root {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body, "Helvetica Neue", "Helvetica", Arial, sans-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-cute {
+  font-family: var(--font-cute, "Caveat"), "Patrick Hand", cursive;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.font-hand {
+  font-family: var(--font-hand, "Patrick Hand"), "Caveat", cursive;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.font-helv {
+  font-family: var(--font-display, "Helvetica Neue"), "Helvetica", Arial, sans-serif;
+  font-weight: 700;
+}
+
+/* Grain overlay */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+/* Floating elements */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+.float-slow { animation: floaty 7s ease-in-out infinite; }
+.float-med  { animation: floaty 5s ease-in-out infinite; }
+.float-fast { animation: floaty 3.4s ease-in-out infinite; }
+.float-slow:hover, .float-med:hover, .float-fast:hover { animation-play-state: paused; }
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.wiggle { animation: wiggle 2.6s ease-in-out infinite; }
+.wiggle:hover { animation-play-state: paused; }
+
+@keyframes bob {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.bob { animation: bob 2.2s ease-in-out infinite; }
+.bob:hover { animation-play-state: paused; }
+
+@keyframes drift {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+.drift { animation: drift 18s linear infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.9s ease-out both; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, var(--sage-700) 0%, var(--sage-400) 50%, var(--sage-700) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Sticker / paper card */
+.paper {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.paper-sage {
+  background: var(--sage-100);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.tape {
+  position: absolute;
+  width: 90px; height: 22px;
+  background: rgba(182, 199, 154, 0.7);
+  border: 1px dashed rgba(0,0,0,0.25);
+  top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+}
+
+/* Ticker bar */
+.ticker {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ticker > span { display: inline-block; padding-right: 2rem; }
+
+/* Coupon dashed */
+.coupon {
+  background: var(--paper);
+  border: 2px dashed var(--ink);
+  border-radius: 14px;
+}
+
+/* Word search cell */
+.ws-cell {
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--sage-300);
+  background: var(--paper);
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 700;
+  user-select: none;
+  cursor: pointer;
+  transition: background 120ms, transform 120ms;
+}
+.ws-cell.selected { background: var(--sage-300); }
+.ws-cell.found { background: var(--sage-500); color: white; }
+.ws-cell:hover { transform: scale(1.05); }
+
+/* Leaflet override */
+.leaflet-container {
+  border-radius: 18px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.leaflet-tile-pane { filter: saturate(0.6) hue-rotate(20deg) brightness(1.02); }
+
+/* Gift wrap overlay ============================================ */
+.gift-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--sage-500) 0px,
+      var(--sage-500) 14px,
+      var(--sage-400) 14px,
+      var(--sage-400) 28px
+    );
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15), 0 2px 0 rgba(0,0,0,0.1);
+  transition:
+    transform 700ms cubic-bezier(0.6, -0.2, 0.4, 1.4),
+    opacity 500ms ease-out 150ms,
+    filter 300ms ease;
+  transform-origin: 50% 40%;
+  will-change: transform, opacity;
+}
+.gift-wrap:hover { filter: brightness(1.05); }
+.gift-wrap:active { transform: scale(0.98); }
+
+/* Ribbon cross */
+.gift-wrap::before,
+.gift-wrap::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset;
+}
+.gift-wrap::before {
+  /* horizontal ribbon */
+  left: -2%; right: -2%;
+  top: 44%; height: 12%;
+}
+.gift-wrap::after {
+  /* vertical ribbon */
+  top: -2%; bottom: -2%;
+  left: 44%; width: 12%;
+}
+
+.gift-wrap-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.28) 50%, transparent 60%);
+  mix-blend-mode: overlay;
+  opacity: 0.7;
+}
+
+.gift-wrap-hint {
+  position: absolute;
+  left: 0; right: 0; bottom: 8%;
+  text-align: center;
+  color: var(--cream);
+  font-family: var(--font-cute, "Caveat"), cursive;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  z-index: 3;
+}
+
+.gift-wrap-bow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+}
+
+/* Idle wiggle to draw the eye */
+@keyframes wrapWiggle {
+  0%, 92%, 100% { transform: rotate(0deg); }
+  94%           { transform: rotate(-2.5deg); }
+  96%           { transform: rotate(2.5deg); }
+  98%           { transform: rotate(-1.5deg); }
+}
+.gift-wrap-idle { animation: wrapWiggle 4.5s ease-in-out infinite; }
+
+/* Opening animation: ribbon snaps, wrap peels up and away */
+.gift-wrap.opening {
+  transform: translateY(-30%) rotate(-14deg) scale(1.08);
+  opacity: 0;
+  pointer-events: none;
+}
+.gift-wrap.opening::before {
+  animation: ribbonSnapH 350ms ease-out forwards;
+}
+.gift-wrap.opening::after {
+  animation: ribbonSnapV 350ms ease-out forwards;
+}
+@keyframes ribbonSnapH {
+  0%   { transform: scaleX(1); }
+  40%  { transform: scaleX(1.2); }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes ribbonSnapV {
+  0%   { transform: scaleY(1); }
+  40%  { transform: scaleY(1.2); }
+  100% { transform: scaleY(0); opacity: 0; }
+}
+.gift-wrap.opening .gift-wrap-bow {
+  animation: bowFly 700ms cubic-bezier(0.5, -0.2, 0.3, 1.3) forwards;
+}
+@keyframes bowFly {
+  0%   { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(20%, -180%) rotate(45deg) scale(0.6); opacity: 0; }
+}
+
+/* When revealed, gift contents fade+scale in */
+@keyframes revealPop {
+  0%   { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.gift-reveal { animation: revealPop 500ms ease-out 200ms both; }
+
+/* Polka background helper */
+.dot-bg {
+  background-image: radial-gradient(rgba(0,0,0,0.08) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+@layer base {
+  :root {
+    --background: 70 30% 96%;
+    --foreground: 60 8% 9%;
+    --card: 60 30% 96%;
+    --card-foreground: 60 8% 9%;
+    --popover: 60 30% 96%;
+    --popover-foreground: 60 8% 9%;
+    --primary: 60 8% 9%;
+    --primary-foreground: 70 30% 96%;
+    --secondary: 84 22% 80%;
+    --secondary-foreground: 60 8% 9%;
+    --muted: 84 22% 88%;
+    --muted-foreground: 60 8% 30%;
+    --accent: 84 22% 80%;
+    --accent-foreground: 60 8% 9%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 60 8% 9%;
+    --input: 60 8% 90%;
+    --ring: 84 22% 50%;
+    --radius: 0.9rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
